@@ -15,19 +15,18 @@ async function bootstrap() {
   });
 
   const config = new DocumentBuilder()
-    .setTitle('Auth Service')
-    .setDescription('Authentication service for cloud gaming platform')
+    .setTitle('Cats example')
+    .setDescription('The cats API description')
     .setVersion('1.0')
-    .addTag('auth')
+    .addTag('cats')
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, document);
 
   app.enableCors();
   
-  // Use the PORT environment variable provided by Railway or default to 3000
-  // Parse the PORT as per project specifications
-  const port = process.env.PORT ? parseInt(process.env.PORT) : 3000;
+  // Use the PORT environment variable or default to 3000
+  const port = process.env.PORT || 3000;
   await app.listen(port);
 }
 bootstrap();
